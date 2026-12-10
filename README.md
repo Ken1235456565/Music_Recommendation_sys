@@ -45,7 +45,7 @@ Each run uses a new output folder. The full frozen input manifest and raw per-ru
 
 ## Attribution and archival code
 
-Kaining Tian designed the data-cleaning workflow; Kaining and Yu Cao each processed half the data with that workflow. Kaining completed the other project components, and Yu Cao handled fine-tuning. This division is directly user-confirmed. Historical Git commits and raw run-operator receipts have not been recovered. The `replay/` tooling was authored with Codex assistance for this reproducibility work; its small CPU adaptation experiment does not change the attribution of the original fine-tuning.
+Kaining Tian designed the data-cleaning workflow; Kaining and Yu Cao each processed half the data with that workflow. Kaining completed the other project components, and Yu Cao handled fine-tuning. Kaining also authored the complete project report, presentation slides, and speaking script. This division is directly user-confirmed. Historical Git commits and raw run-operator receipts have not been recovered. The `replay/` tooling was authored with Codex assistance for this reproducibility work; its small CPU adaptation experiment does not change the attribution of the original fine-tuning.
 
 The repository's earlier code is preserved unchanged under `legacy/msd_als/` and in Git history at `43ef25516587c8fec8e3a96173edcb3fe8b763a5`. It is an MSD/ALS implementation and is not the source of the Amazon course benchmark results. Archiving it does not validate the claims in its historical README.
 

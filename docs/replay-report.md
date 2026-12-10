@@ -63,7 +63,7 @@ These are CPU results, with precision blocks run sequentially on shared hardware
 
 Sixteen restored preprocessing function texts match the original course functions exactly. Changing host-specific configuration paths does not change the functions. A fresh run from the distributable source reproduced all six frozen data-output hashes, including the Parquet product input. Five original CUDA inference helper files are preserved byte-for-byte, with source hashes; CUDA execution was not performed locally.
 
-Kaining Tian designed the data-cleaning workflow, and both teammates used it to process half the data each. Kaining completed the other project work. Yu Cao handled original fine-tuning. This division is user-confirmed; it is distinct from recovered historical Git and raw run provenance. The new pilot training and measurement tools were written with Codex assistance and do not reassign the original fine-tuning contribution.
+Kaining Tian designed the data-cleaning workflow, and both teammates used it to process half the data each. Kaining completed the other project work. Kaining also authored the complete project report, presentation slides, and speaking script. Yu Cao handled original fine-tuning. This division is user-confirmed; it is distinct from recovered historical Git and raw run provenance. The new pilot training and measurement tools were written with Codex assistance and do not reassign the original fine-tuning contribution.
 
 The earlier repository implementation is archived unchanged under `legacy/msd_als/` and remains in Git history. Its metrics are not evidence for the Amazon course experiments. Raw datasets, original notebooks, Office files, private contribution records and checkpoints are excluded from the public source tree.
 
