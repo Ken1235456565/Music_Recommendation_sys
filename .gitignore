@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+.private_course/
+local_evidence/
+*.safetensors
+*.jsonl.gz
+*.parquet
+*.npy
+*.env
+.env*

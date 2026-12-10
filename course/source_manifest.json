@@ -1,0 +1,180 @@
+{
+  "project": "Amazon Music course project",
+  "attribution": "Kaining Tian designed the cleaning workflow; Kaining Tian and Yu Cao each processed half the data. Kaining completed the other components; Yu Cao handled fine-tuning. This division is directly user-confirmed.",
+  "datawash_source_notebook_sha256": "17448337e2f8b2448056f485bc63155682b47e0bb75c0f8787e3263843e503ff",
+  "recovered_fragments": [
+    {
+      "name": "CONFIG_2023",
+      "cell_zero_based": 21,
+      "line_in_cell": 36,
+      "source_sha256": "d96dff7e97b86e81f7f6e43a308547d47a9fe2afa557cce26f069e6c680973c4"
+    },
+    {
+      "name": "safe_str",
+      "cell_zero_based": 21,
+      "line_in_cell": 76,
+      "source_sha256": "7b057d401f1e95be0faf8acd925e671c71e862c61b0cc7353867a494b112e402"
+    },
+    {
+      "name": "clean_basic_text",
+      "cell_zero_based": 21,
+      "line_in_cell": 85,
+      "source_sha256": "f7f0798186fce9f8ad792e0ff1cbb000cd93412449625fe6c6b4c0ac1860392b"
+    },
+    {
+      "name": "list_to_text",
+      "cell_zero_based": 21,
+      "line_in_cell": 101,
+      "source_sha256": "7c7c6b9305753c94117c1ebd22a5fba2ee6b10c2997d5c804edd0a7356be9f2c"
+    },
+    {
+      "name": "normalize_category",
+      "cell_zero_based": 21,
+      "line_in_cell": 111,
+      "source_sha256": "4944bb3020c909d35c05f1b14b56ab01c41d20dc77b0734cc2d8a13cbd09e24b"
+    },
+    {
+      "name": "word_count",
+      "cell_zero_based": 21,
+      "line_in_cell": 121,
+      "source_sha256": "34caac6ec63ed7c571f3a45a1d0d1938a07c7e48964b7fd15e5054e1b9da9f7f"
+    },
+    {
+      "name": "truncate_by_words",
+      "cell_zero_based": 21,
+      "line_in_cell": 129,
+      "source_sha256": "4c47db93e26584a218f04d90266c7d417ed98040e4a2b1b77c5c5a2002345a7c"
+    },
+    {
+      "name": "normalize_spaces",
+      "cell_zero_based": 21,
+      "line_in_cell": 137,
+      "source_sha256": "5d51f08a5dad51408fa20448fcead9edc900a16e267bd747b0842dacf9aec8ef"
+    },
+    {
+      "name": "LOW_VALUE_WORDS",
+      "cell_zero_based": 21,
+      "line_in_cell": 176,
+      "source_sha256": "0a7ff12cef3e2775babf0e9580a400097b83a69cd54e569f13a5f186a51b7d49"
+    },
+    {
+      "name": "MUSIC_WORDS",
+      "cell_zero_based": 21,
+      "line_in_cell": 184,
+      "source_sha256": "7f5525c0e1a6a7563dd9f090cf304c06c782a9a7c37d7dfe23f2a0f5a9b21f0b"
+    },
+    {
+      "name": "score_review_text",
+      "cell_zero_based": 21,
+      "line_in_cell": 199,
+      "source_sha256": "dc449ae20096b984d54e5b406938a776103a9f962fc1059687e705f31f501c26"
+    },
+    {
+      "name": "normalize_for_dup",
+      "cell_zero_based": 21,
+      "line_in_cell": 272,
+      "source_sha256": "42469c6758120b94b8bd6640efd95b31261b05dc5762b340e7781d62c1d7bb76"
+    },
+    {
+      "name": "make_dup_key",
+      "cell_zero_based": 21,
+      "line_in_cell": 283,
+      "source_sha256": "dc379fd91918d92733c03f7119396f30da7fb381499cdaa0499ad0dd3027a8bd"
+    },
+    {
+      "name": "should_keep_duplicate_by_rating",
+      "cell_zero_based": 21,
+      "line_in_cell": 295,
+      "source_sha256": "a04a0983f3dbf9361897842cb5ef17d0f0465a13b3404e9ae243d83c3cd9b189"
+    },
+    {
+      "name": "build_final_text",
+      "cell_zero_based": 21,
+      "line_in_cell": 310,
+      "source_sha256": "85d80eac0eda17355ff41c52ccc86f523818a2facb1e5f4c7afc4343a970f356"
+    },
+    {
+      "name": "split_text_into_word_chunks",
+      "cell_zero_based": 21,
+      "line_in_cell": 336,
+      "source_sha256": "2bd57b570c150599d02d868b16e8001f2bbde7dff47e37a848fa1d642a741e24"
+    },
+    {
+      "name": "CELL2_MIN_CHAR_LEN",
+      "cell_zero_based": 23,
+      "line_in_cell": 8,
+      "source_sha256": "515f234cd82108c57ba21c93c1219f64662ec8ba973b4e83a181a98415af70fd"
+    },
+    {
+      "name": "CELL2_MIN_WORD_LEN",
+      "cell_zero_based": 23,
+      "line_in_cell": 9,
+      "source_sha256": "1d06f42be6c42b621c53412804969e6a9fd8055fa1885e831ab6fc0304d24d43"
+    },
+    {
+      "name": "COMMON_ENGLISH_WORDS",
+      "cell_zero_based": 23,
+      "line_in_cell": 21,
+      "source_sha256": "e2c9cda3e069ccc3dc751583c073b44286eea71a6db97e05d623ff1026295875"
+    },
+    {
+      "name": "is_probably_english_fast",
+      "cell_zero_based": 23,
+      "line_in_cell": 31,
+      "source_sha256": "29c87741f67db710e3c0e67af9abcbd4044469e8b74c2e450928c46d764e91a7"
+    },
+    {
+      "name": "process_review_batch_2023_fast",
+      "cell_zero_based": 23,
+      "line_in_cell": 79,
+      "source_sha256": "bac7cbf957b8b0a89d8ab13095f22d8ed36561b7446b168704b8bd4add0b5e65"
+    },
+    {
+      "name": "merge_batch_results_into_heaps",
+      "cell_zero_based": 23,
+      "line_in_cell": 164,
+      "source_sha256": "0307a12c61cbdf881a13df4e7826f31a07b195f88d84b2913be9aedaa74ed387"
+    }
+  ],
+  "public_configuration_changes": {
+    "project_root": ".",
+    "review_path": "data/raw/Digital_Music.jsonl.gz",
+    "meta_path": "data/raw/meta_Digital_Music.jsonl.gz",
+    "output_dir": "local_evidence/course_outputs"
+  },
+  "function_changes": [],
+  "gpu_helpers": [
+    {
+      "file": "course/original_gpu_helpers/encode_worker.py",
+      "source_filename": "encode_worker.py",
+      "sha256": "cb1d2467ebe2ed802ba8da3f4c2276cbcdd151aff37e1387b6f2c8f006a020e2",
+      "changes": []
+    },
+    {
+      "file": "course/original_gpu_helpers/encode_worker2.py",
+      "source_filename": "encode_worker2.py",
+      "sha256": "7ed80bece2456b4f6f2f0e3bef18500e8133cb5624ab8b3cd26f500593a41269",
+      "changes": []
+    },
+    {
+      "file": "course/original_gpu_helpers/gpu_encode_refactor.py",
+      "source_filename": "gpu_encode_refactor.py",
+      "sha256": "f2ec0d0bc77d9c3b21208a4a242550c10f80a68f6369fa10f174f421b6e94c4d",
+      "changes": []
+    },
+    {
+      "file": "course/original_gpu_helpers/sentiment_worker.py",
+      "source_filename": "sentiment_worker.py",
+      "sha256": "89d23e0c82239527ae64ffff07e98aea0594e6a87da207eb9f8d7c0f1b5bf3a0",
+      "changes": []
+    },
+    {
+      "file": "course/original_gpu_helpers/run_inference.py",
+      "source_filename": "run_inference.py",
+      "sha256": "6de9a0bfd3eb3d688eebbc18660211cc7feecbf44c2c4bf1006f0ea6fd2ba330",
+      "changes": []
+    }
+  ],
+  "excluded": "Original teammate fine-tuning implementation, team Office documents, raw reviews and model weights",
+  "verification_scope": "Current CPU replay is evaluated separately; GPU helper inclusion is source recovery, not a new CUDA execution."
+}
