@@ -182,5 +182,16 @@
     "six_notebooks_byte_identical_to_recovered_source": true,
     "recovered_function_changes": [],
     "report_presentation_and_speaking_script_author": "Kaining Tian, direct user confirmation"
+  },
+  "continuation_adapter": {
+    "file": "course/controlled_encoder.py",
+    "sha256": "ddb2ee9b81252d2979d9604c05ccd2f8c9828fe0f9634721f703a4a69615a764",
+    "source_basis": "Original gpu_encode_refactor.py Transformer and _mean_pool path; original helper bytes retained",
+    "new_changes": [
+      "Global padding frozen before sharding",
+      "Actual padded/nonpadding token work returned for verification",
+      "Explicit backend/dtype selection and validated mean-pooling model structure"
+    ],
+    "attribution": "New Codex-assisted reproducibility adapter; original fine-tuning remains teammate-owned"
   }
 }

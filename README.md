@@ -13,9 +13,11 @@ Reproducibility tools for the CSYE7105 Amazon music product recommendation proje
 - Compares TF-IDF, the base encoder, and three small CPU domain-adaptation runs using Recall@K, nDCG@K, and MRR. The pilot labels identify the review's parent ASIN; they are not independently judged relevance labels.
 - Compares CPU FP32, FP16, and BF16 inference and retains unsuccessful runs.
 - Runs local natural-language queries against an integrity-checked metadata embedding index.
-- Records CUDA availability without starting GPU jobs.
+- Checks CUDA device availability before any CUDA run starts.
 
-See [the experiment protocol](docs/protocol.md) for measurement boundaries and [the local replay report](docs/replay-report.md) for measured results.
+See [the experiment protocol](docs/protocol.md) for measurement boundaries, [the initial CPU replay report](docs/replay-report.md), and [continued CPU/Apple GPU verification](docs/continued-verification.md). [The follow-up tool guide](docs/follow-up-tools.md) covers the executable inference benchmark, review-backed query results, grouped training and offline relevance workflow.
+
+The controlled inference runner freezes actual ASIN groups and global padding before sharding, handles worker failures with finite deadlines, and reports five repetitions after warmup. It supports CPU, Apple MPS, and an availability-gated CUDA path. A grouped contrastive sampler keeps same-family chunks out of a batch. The local query tool can attach source-linked review excerpts and sampled star summaries. The relevance tool prepares blinded candidates and validates/imports real human judgments without generating them.
 
 ## Reproduce locally
 
@@ -38,7 +40,7 @@ HPC_EVIDENCE=/absolute/path/to/local_evidence
 .venv/bin/python -m replay.evaluate --data "$HPC_EVIDENCE/data/frozen" --model-manifest "$HPC_EVIDENCE/models/base_model_manifest.json" --output "$HPC_EVIDENCE/evaluation"
 .venv/bin/python -m replay.build_index_manifest --data "$HPC_EVIDENCE/data/frozen" --evaluation "$HPC_EVIDENCE/evaluation" --model-manifest "$HPC_EVIDENCE/models/base_model_manifest.json" --output "$HPC_EVIDENCE/index.json"
 .venv/bin/python -m replay.search --index-manifest "$HPC_EVIDENCE/index.json" --query "Relaxing piano music for a quiet evening" --output "$HPC_EVIDENCE/search.json"
-.venv/bin/python -m pytest tests/test_replay_contracts.py -q
+.venv/bin/python -m pytest tests -q
 ```
 
 Each run uses a new output folder. The full frozen input manifest and raw per-run records should be retained locally. Do not upload raw reviews, reviewer identifiers, team materials, credentials, or unapproved checkpoints.

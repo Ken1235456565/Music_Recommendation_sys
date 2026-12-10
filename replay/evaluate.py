@@ -23,6 +23,7 @@ import numpy as np
 import torch
 from replay.metrics import aggregate,per_query_metrics,rank_scores
 from replay.split_audit import audit
+from replay.grouped_sampling import grouped_batches
 
 def environment():
     def sysctl(name):
@@ -65,9 +66,10 @@ def train_pilot(model,rows,output,seed,epochs=2,batch=16):
     output.mkdir(parents=True,exist_ok=True)
     with (output/"steps.jsonl").open("x") as f:
         for epoch in range(epochs):
-            order=torch.randperm(len(rows),generator=generator).tolist()
-            for index in range(0,len(order),batch):
-                texts=[rows[i]["text"] for i in order[index:index+batch]]
+            batches,sampling=grouped_batches(rows,batch,seed+epoch)
+            save_json(output/f"sampling_epoch{epoch+1}.json",sampling)
+            for indices in batches:
+                texts=[rows[i]["text"] for i in indices]
                 features=[model.tokenize(texts),model.tokenize(texts)]
                 optimizer.zero_grad(set_to_none=True)
                 loss=loss_fn(features,None)
@@ -84,6 +86,7 @@ def train_pilot(model,rows,output,seed,epochs=2,batch=16):
             "optimizer":"AdamW","learning_rate":2e-5,"weight_decay":.01,"gradient_clip_norm":1.0,
             "loss":"MultipleNegativesRankingLoss; paired identical real texts, independent dropout views",
             "negative_scope":"In-batch only, one CPU process; not distributed training", "precision":"FP32","last_loss":log[-1]["loss"],
+            "batch_sampling":"One exact-normalized-title family per batch; unpairable singleton tails are recorded, not used as negatives",
             "checkpoint_hashes":{str(f.relative_to(output/"model")):file_hash(f) for f in sorted((output/"model").rglob("*")) if f.is_file()},
             "comparison_limit":"New 128-chunk pilot; original 963,448-row course checkpoint is unavailable"}
     save_json(output/"training.json",report)

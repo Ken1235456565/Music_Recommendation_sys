@@ -12,6 +12,7 @@ def main():
     p.add_argument("--index-manifest",type=Path,required=True)
     p.add_argument("--query",required=True)
     p.add_argument("--top-k",type=int,default=5)
+    p.add_argument("--review-context",type=Path,help="Optional locally prepared review-evidence manifest")
     p.add_argument("--output",type=Path,required=True)
     a=p.parse_args()
     if not a.query.strip():raise ValueError("Query cannot be empty")
@@ -43,6 +44,29 @@ def main():
     order=rank_scores(scores,[d["asin"] for d in corpus])[0]
     result={"query":a.query,"scope":"Local metadata-only semantic search demonstration; scores are not relevance judgments", "index_manifest_sha256":file_hash(a.index_manifest),
             "model_revision":manifest["model_revision"],"corpus_products":len(corpus),"results":[{"rank":rank+1,"asin":corpus[i]["asin"],"title":corpus[i]["title"],"cosine_similarity":float(scores[0,i])} for rank,i in enumerate(order[:a.top_k])]}
+    if a.review_context:
+        context_manifest=json.loads(a.review_context.read_text())
+        if context_manifest["corpus_sha256"]!=manifest["corpus_sha256"]:raise ValueError("Review evidence belongs to a different corpus")
+        if file_hash(context_manifest["contexts_path"])!=context_manifest["contexts_sha256"]:raise ValueError("Review context changed")
+        if file_hash(context_manifest["source_reviews_path"])!=context_manifest["source_reviews_sha256"]:raise ValueError("Review source changed")
+        contexts={r["asin"]:r for r in read_jsonl(context_manifest["contexts_path"])}
+        from replay.review_evidence import diverse_indices
+        for row in result["results"]:
+            context=contexts.get(row["asin"])
+            if context is None:raise ValueError("Missing product review context")
+            reviews=sorted(context["reviews"],key=lambda r:r["review_id"])
+            if reviews:
+                embeddings=model.encode([r["text"] for r in reviews],normalize_embeddings=True,show_progress_bar=False)
+                selected=[reviews[i] for i in diverse_indices(embeddings,3)]
+            else:selected=[]
+            row["rating_summary"]=context["rating_summary"]
+            row["review_evidence"]={"candidate_count":len(reviews),"selected_count":len(selected),"selection":"Greedy embedding diversity within the actual parent ASIN",
+                "source_reviews_sha256":context_manifest["source_reviews_sha256"],"excerpts":selected}
+            row["rationale"]={"ranking_basis":"Cosine similarity to catalog metadata; similarity is not a probability or independent relevance judgment",
+                "review_basis":"Attached real review excerpts support inspection of the product; they do not prove that the query intent is satisfied",
+                "rating_basis":"Summary of stars in the fixed retained-review sample; not a sentiment classifier prediction"}
+        result["scope"]="Local metadata retrieval plus traceable sampled review evidence and star-derived rating summaries; no generated review claims or relevance-gold conclusion"
+        result["review_context_sha256"]=file_hash(a.review_context)
     save_json(a.output,result);print(json.dumps(result,ensure_ascii=False))
 
 if __name__=="__main__":main()

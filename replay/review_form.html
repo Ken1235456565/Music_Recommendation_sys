@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>音乐检索相关性评审</title>
+<style>body{max-width:900px;margin:30px auto;padding:0 22px;background:#f7f8fa;color:#20252d;font:16px/1.7 system-ui,sans-serif}section{background:white;border:1px solid #ddd;border-radius:12px;padding:20px;margin:16px 0}h1{font-size:25px}h2{font-size:19px;margin:0 0 8px}button,input,textarea{font:inherit}button{padding:8px 16px;margin:6px 6px 6px 0;border:1px solid #afb7c2;border-radius:7px;background:white;cursor:pointer}button.primary{background:#2455a4;color:white}label{display:inline-block;margin-right:18px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}textarea{width:98%;height:65px}small{color:#596273}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}progress{width:220px}#query{font-weight:600}#notice{min-height:28px;color:#244e82}</style>
+<style>#metadata{max-height:280px;overflow:auto}#query{max-height:230px;overflow:auto}</style><h1>音乐检索相关性评审</h1>
+<p>根据查询意图与商品描述判断相关性。候选顺序隐藏了模型名称和分数。请仅填写自己的判断；不确定时保留“未评审”。</p>
+<p><small>页面离线运行，不上传内容。请定期点“保存进度”，再次打开时导入保存的文件。__QUERY_SOURCE_NOTE__</small></p>
+<div class="toolbar"><label>评审者代号 <input id="annotator" placeholder="可用匿名代号"></label><button id="save" class="primary">保存进度</button><label>导入进度 <input type="file" id="import" accept=".jsonl,.json"></label></div>
+<p><progress id="progress" max="1" value="0"></progress> <span id="counts"></span></p>
+<section><h2>查询</h2><div id="query"></div><small id="position"></small></section>
+<section><h2 id="title"></h2><pre id="metadata"></pre></section>
+<section><h2>你的判断</h2><label><input type="radio" name="grade" value="0">0 不相关</label><label><input type="radio" name="grade" value="1">1 部分相关</label><label><input type="radio" name="grade" value="2">2 相关</label><label><input type="radio" name="grade" value="">未评审</label><p>备注（可选）</p><textarea id="comment"></textarea></section>
+<div><button id="prev">上一条</button><button id="next">下一条</button><button id="unrated">下一条未评审</button></div><div id="notice" role="status"></div>
+<script>
+const rows=/*__POOL_DATA__*/[];let position=0;
+const el=id=>document.getElementById(id), key=r=>JSON.stringify([r.query_id,r.candidate_asin]);
+function render(){if(!rows.length){el('notice').textContent='没有候选数据';return;}const r=rows[position];el('query').textContent=r.query_text;el('title').textContent=r.product_title;el('metadata').textContent=r.product_metadata;el('position').textContent=`${r.query_id} · ${r.candidate_asin} · 第 ${position+1} / ${rows.length} 条`;document.querySelectorAll('[name=grade]').forEach(x=>x.checked=x.value===(r.relevance===null?'':String(r.relevance)));el('comment').value=r.comment||'';const n=rows.filter(x=>Number.isInteger(x.relevance)).length;el('progress').max=rows.length;el('progress').value=n;el('counts').textContent=`已评审 ${n} / ${rows.length}`;}
+function mark(value){const name=el('annotator').value.trim();if(value!==''&&!name){el('notice').textContent='请先填写评审者代号';render();return;}const r=rows[position];r.relevance=value===''?null:Number(value);r.annotator=value===''?null:name;r.judged_at=value===''?null:new Date().toISOString();el('notice').textContent='已记录；请保存进度以保留本次评审。';render();}
+document.querySelectorAll('[name=grade]').forEach(x=>x.addEventListener('change',()=>mark(x.value)));
+el('comment').addEventListener('input',()=>rows[position].comment=el('comment').value||null);
+el('prev').onclick=()=>{position=Math.max(0,position-1);render();};el('next').onclick=()=>{position=Math.min(rows.length-1,position+1);render();};el('unrated').onclick=()=>{for(let j=1;j<=rows.length;j++){const n=(position+j)%rows.length;if(rows[n].relevance===null){position=n;render();return;}}el('notice').textContent='全部候选均已评审。';};
+el('save').onclick=()=>{const blob=new Blob([rows.map(r=>JSON.stringify(r)).join('\n')+'\n'],{type:'application/x-ndjson'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='music_relevance_judgments.jsonl';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+el('import').onchange=async event=>{try{const input=(await event.target.files[0].text()).trim().split(/\r?\n/).filter(Boolean).map(JSON.parse),map=new Map(input.map(r=>[key(r),r]));if(map.size!==rows.length||input.length!==rows.length)throw Error('条数或候选不匹配');for(const r of rows){const n=map.get(key(r));if(!n||n.query_text!==r.query_text||!(n.relevance===null||[0,1,2].includes(n.relevance)))throw Error('查询或评分内容不匹配');}for(let i=0;i<rows.length;i++){const n=map.get(key(rows[i]));for(const f of ['relevance','annotator','judged_at','comment'])rows[i][f]=n[f]??null;}const named=rows.find(x=>x.annotator);if(named)el('annotator').value=named.annotator;el('notice').textContent='进度已导入。';render();}catch(error){el('notice').textContent='导入失败：'+error.message;}};
+render();
+</script></html>

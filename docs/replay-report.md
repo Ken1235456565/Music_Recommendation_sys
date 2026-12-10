@@ -6,7 +6,7 @@ Measured on 10 December 2026 using official Amazon Reviews 2023 Digital Music da
 
 The replay scanned 10,000 review records and matched 8,103 products from 70,537 metadata records. The retrieval pilot uses 1,000 held-out metadata documents, 60 real-review queries, and weak known-positive parent-ASIN labels. Pilot adaptation uses 128 train chunks from other products and normalized-title groups.
 
-Hardware: Apple M1 Max, 10 physical cores, 64 GiB RAM, macOS-26.5.1-arm64-arm-64bit. All new computation used CPU, one PyTorch/native thread; preprocessing used at most two Python workers. CUDA was unavailable. The machine was shared; no exclusive hardware reservation is claimed.
+Hardware: Apple M1 Max, 10 physical cores, 64 GiB RAM, macOS-26.5.1-arm64-arm-64bit. The initial CPU replay used one PyTorch/native thread; preprocessing used at most two Python workers. CUDA was unavailable. The machine was shared; no exclusive hardware reservation is claimed.
 
 Base model: `sentence-transformers/all-MiniLM-L6-v2` at revision `1110a243fdf4706b3f48f1d95db1a4f5529b4d41`. This is a new pinned public base model, not the recovered original fine-tuned course checkpoint.
 
